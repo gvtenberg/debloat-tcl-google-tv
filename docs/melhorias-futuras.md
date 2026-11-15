@@ -1,0 +1,22 @@
+# Future improvements
+
+**Sections**: Status · Ideas
+
+## Status
+
+- **Done:** stages 1 to 4 (debloat, remote buttons, keyboard, more TCL apps); launcher trial set up (01/11/2026).
+- **In progress:** launcher trial – Vibe is the home screen; the user picks the winner, then the others are removed and both READMEs updated.
+- **Pending from the user:**
+  - Volume changes by 2: do tests T01 and T02 (`TESTES-PENDENTES.md`).
+  - Wi-Fi: fixed IP for the TV in the router (DHCP reservation); point the Home Assistant ADB integration to the TV's current IP.
+  - Next time the TV loses internet: do not turn it off; call Claude to check it live (T03).
+- **Planned:** none.
+- **Not planned:** TCL CHANNEL app (full of ads; rejected 01/11/2026); turning "Iniciar rápido" on (traffic in standby).
+
+## Ideas
+
+- One app with antenna and internet channels together (user's main wish; none found yet).
+- Pi-hole blocklist with TCL telemetry domains.
+- Animation speed 0.5x to make the TV feel faster.
+- Remap a remote button to open Settings (less needed with Vibe's gear menu).
+- Turn ADB over the network off when not in use (anyone on the Wi-Fi can control the TV); conflicts with the Home Assistant integration.

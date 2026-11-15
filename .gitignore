@@ -7,3 +7,9 @@ backup/
 # APKs baixados (não redistribuir binários de terceiros)
 *.apk
 apks/
+
+# Imagem de terceiros (não publicar)
+Screenshot.png
+
+# Arquivos locais de teste e referência
+ferramentas-de-teste/
