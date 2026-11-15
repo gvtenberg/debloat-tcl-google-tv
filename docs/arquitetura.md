@@ -11,7 +11,9 @@ The list of scripts and package lists, with what each one does, is in the "📁 
 - `README.md` – main guide in Portuguese, for non-IT readers. `README.en.md` – English translation.
 - `CLAUDE.md` – instructions for Claude.
 - `docs/melhorias-futuras.md` – Status and ideas · `docs/historico.md` – history by date.
-- `TESTES-PENDENTES.md` – tests the user does on the TV.
+- `TESTES-PENDENTES.md` – source of the test cards (GitHub issues).
+- `.github/workflows/testes.yml` + `.github/scripts/` – create/close the cards, read results (`ler-resultados.js`), delete resolved tests (`apagar-testes.js`).
+- `.claude/commands/testes.md` – the `/testes` command.
 
 ## Local only (not in git)
 

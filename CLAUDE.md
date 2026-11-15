@@ -39,7 +39,9 @@ Not from IT: plain language, exact commands to type and the click path on the TV
 
 ## Tests
 
-- No GitHub cards in this project: `TESTES-PENDENTES.md` in the detailed format with `[ ]` / `[x]`. Never delete a test without `[x]` or the user's OK in the chat; new numbers only, never reused.
+- Manual tests are GitHub cards (issues): the Action `.github/workflows/testes.yml` creates one card per new test in `TESTES-PENDENTES.md` and closes those that leave the file (only after a push). `/testes` reads the cards (`node .github/scripts/ler-resultados.js`) and deletes resolved ones (`node .github/scripts/apagar-testes.js T03`).
+- `TESTES-PENDENTES.md` is only the source of the cards, in Portuguese, compact: "## seção", "> antes" (optional), "### Tnn – título", "F: o que fazer", "E: o que deve acontecer"; question: "### Pn – título" + "?: pergunta". Never read it whole; search `### Tnn`.
+- Never delete a test without "Passou" on the card or the user's OK in the chat; new numbers only, never reused, appended at the end.
 - Test on the real TV over ADB before asking the user to test; no screenshots unless asked.
 
 ## Version and git
