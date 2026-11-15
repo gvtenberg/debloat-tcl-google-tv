@@ -1,5 +1,7 @@
 # Debloat de TV TCL com Google TV (Android TV 11), sem root
 
+> 🇬🇧 **English version:** this README is also available in English: [README.en.md](README.en.md).
+
 Guia em português para deixar uma TV TCL com Google TV **mais rápida, sem propaganda e sem apps inúteis**, usando só um computador na mesma rede Wi-Fi. **Não precisa de root**, não apaga nada da TV e **tudo é reversível**.
 
 O trabalho foi feito com a ajuda do [Claude Code](https://claude.com/claude-code). No fim deste guia há os prompts usados, para você repetir o processo na sua TV, mesmo que seja de outra marca.
@@ -42,7 +44,9 @@ adb shell getprop ro.product.cpu.abi      # arquitetura (armeabi-v7a = 32 bits)
 
 **Continua funcionando:** TV por antena, entradas HDMI, SmartTube, Jellyfin, Netflix, Prime Video, HBO Max, Aurora Store, X-plore, TV Bro, pesquisa por voz (inclusive dentro do SmartTube), Chromecast, proteção de tela "Ambiente" e TCL Channel. Na Etapa 2, os botões **YouTube** e **TCL Channel** do controle passam a abrir o SmartTube e o app TV.
 
-**Efeito colateral conhecido:** o botão de **Configurações** (engrenagem) do controle para de funcionar, porque quem o tratava era o launcher do Google TV. Abra as configurações pelo ícone do LTvLauncher.
+**Efeitos colaterais conhecidos** (ambos vêm de desativar o launcher do Google TV):
+- O botão de **Configurações** (engrenagem) do controle para de funcionar, porque quem o tratava era o launcher do Google TV. Abra as configurações pelo ícone do LTvLauncher.
+- Na proteção de tela "Ambiente", apertar **para baixo** no controle mostra "Não foi possível carregar o conteúdo. Tente de novo mais tarde." em vez do painel de opções. A proteção de tela em si continua funcionando. O que falha é só esse atalho: o protetor (`dreamx`) depende de vários serviços do launcher do Google TV, que está desativado, e o registro mostra `Unknown Dispatch Action`. A mesma tela de configurações (origem das fotos, velocidade, informações na tela) abre normalmente por **Configurações > Sistema > Modo ambiente**.
 
 ---
 
@@ -99,7 +103,7 @@ Salva em `backup/<data-hora>/` a lista de apps, as configurações e o uso de me
 ```
 
 O que é desativado, em resumo:
-- **TCL, propaganda e telemetria:** vitrine de apps, feed de conteúdo, "adesivos" promocionais, mensagens promocionais, telemetria (`com.tcl.bi`), coleta de logs, T-Guard, "Dashboard" com caixa de presentes/promoções, serviço passivo da TCL Home (roda no boot e se autoatualiza) e o **atualizador de firmware** (cada atualização trazia mais anúncios).
+- **TCL, propaganda e telemetria:** vitrine de apps, app TCL CHANNEL (filmes grátis com anúncios), "adesivos" promocionais, mensagens promocionais, telemetria (`com.tcl.bi`), coleta de logs, T-Guard, "Dashboard" com caixa de presentes/promoções, serviço passivo da TCL Home (roda no boot e se autoatualiza) e o **atualizador de firmware** (cada atualização trazia mais anúncios).
 - **TCL, recursos pouco usados:** Alexa, barra de jogos, assistente auditivo, manual eletrônico, navegador, galeria, player de pendrive, Miracast, T-Cast e multitela.
 - **Google/Android:** instalador automático de apps de parceiros (`gtvpai`), configuração pelo celular, feedback, TalkBack, SMS, câmera e impressão.
 - **Terceiros:** Spotify.
@@ -220,6 +224,25 @@ Pode reativar apps. Por isso o atualizador da TCL (`com.tcl.versionUpdateApp`) f
 **E o YouTube e a Play Store?**
 Nesta TV eles já tinham sido removidos antes (`pm uninstall --user 0`). No lugar entraram o [SmartTube](https://github.com/yuliskov/SmartTube) e a [Aurora Store](https://gitlab.com/AuroraOSS/AuroraStore). Isso não faz parte dos scripts; é opcional.
 
+Depois a **Play Store voltou**, porque os apps da TCL só aparecem nela (na Aurora, não). Como ela não foi apagada, só removida do perfil, basta um comando:
+```bash
+adb shell cmd package install-existing com.android.vending
+```
+Ela aparece na lista de apps do LTvLauncher e já entra com a conta Google da TV. Para remover de novo: `adb shell pm uninstall -k --user 0 com.android.vending`. Com as duas lojas instaladas, a TV pergunta qual usar ao abrir um link de loja.
+
+**Alguns canais da internet do app TV pararam de funcionar. O debloat quebrou?**
+Não. Os canais da internet não vêm do app TV, e sim do **TCL Live** (`com.tcl.channelplus`), que continua ativo. Nesta TV, o canal 60 (CNN) dava erro **HTTP 400** do servidor do vídeo, ou seja, o servidor recusa o pedido. Não era o Pi-hole, que causaria erro de DNS. Reiniciar o app (`adb shell am force-stop com.tcl.channelplus`) e limpar o cache (`adb shell pm trim-caches 999G`, que limpa o cache de todos os apps, sem apagar dados) não resolveram. Na Play Store, o TCL Live aparece como **"não é mais compatível com seu dispositivo"**, então não há atualização. A lista de canais vem dos servidores da TCL, e só ela pode corrigir. Para ver o erro do seu canal, abra-o e rode:
+```bash
+adb logcat -d | grep -E "Response code|TclLiveSession"
+```
+Para canais abertos pela internet, alternativas na Play Store: **Pluto TV** e os apps próprios das emissoras (por exemplo, **CNN Brasil**). Os canais da antena não são afetados.
+
+**Tem atualização de firmware ou um app de TV mais novo da TCL?**
+Para esta plataforma (R51MT05), a versão **V652** desta TV é a mais recente encontrada em canais que acompanham as atualizações da TCL. Apps de TV de modelos mais novos não servem: o TCL Live vem de fábrica, e o Android só aceita atualizá-lo com um arquivo assinado com a mesma chave. A alternativa oficial é o **TCL CHANNEL** (`com.tcl.waterfall.overseas`), app gratuito da TCL com filmes e canais ao vivo pela internet, atualizado pela Play Store. Ele é um app separado, não junta antena e internet num só lugar, e a tela é cheia de anúncios e destaques de filmes. Por isso continua desativado neste guia. Para testar: `adb shell pm enable com.tcl.waterfall.overseas`. Na primeira vez, ele pede para aceitar os termos de uso.
+
+**O computador ou o Home Assistant perderam a conexão com a TV.**
+O roteador pode ter dado outro IP para a TV. Confira em **Configurações > Rede e Internet** e faça uma **reserva de IP (DHCP fixo)** para a TV no roteador (ou no Pi-hole, se ele distribui os IPs). Assim o endereço não muda mais.
+
 ---
 
 ## 💬 Prompts usados (para repetir com o Claude Code)
@@ -279,6 +302,7 @@ scripts/instalar-launcher.sh baixa (GitHub oficial), confere e instala o LTvLaun
 scripts/instalar-keymapper.sh baixa, confere, instala e ativa o Key Mapper (botões do controle)
 scripts/remover-keymapper.sh desfaz a instalação do Key Mapper
 scripts/teclado-gboard.sh    Gboard como teclado padrão e desliga o teclado-ponte ("reverter" desfaz)
+scripts/trocar-launcher.sh   troca o launcher padrão entre os instalados (ltv, plume, arc, vibe)
 scripts/comum.sh             funções compartilhadas pelos scripts
 ```
 

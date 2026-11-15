@@ -12,7 +12,8 @@
 
 # --- TCL: propaganda, recomendações e telemetria ---
 com.tcl.overseasappshow            # [TCL] vitrine/recomendação de apps (propaganda)
-com.tcl.waterfall.overseas         # [TCL] feed de conteúdo/anúncios da TCL
+com.tcl.waterfall.overseas         # [TCL] app TCL CHANNEL: filmes e canais grátis pela internet, cheio de
+                                   # anúncios e destaques de filmes. Comente esta linha se quiser usá-lo.
 com.tcl.esticker                   # [TCL] "adesivos" promocionais na tela
 com.tcl.messagebox                 # [TCL] mensagens/notificações promocionais
 com.tcl.bi                         # [TCL] telemetria (Business Intelligence)
