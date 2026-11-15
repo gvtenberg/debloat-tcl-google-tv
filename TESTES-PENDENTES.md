@@ -17,3 +17,7 @@
 ### T03 – Quando a TV ficar sem internet de novo
 - [ ] Faça: não desligue a TV. Avise o Claude para olhar a TV pelo computador enquanto o problema está acontecendo.
 - Esperado: descobrir a causa (Wi-Fi da TV, roteador ou Pi-hole).
+
+### T04 – SmartTube travando ou "sem internet"
+- [ ] Faça: quando um vídeo travar no SmartTube, abra o Netflix ou o Jellyfin. Se eles funcionarem, o problema é só do SmartTube: Configurações → Apps → SmartTube beta → Forçar parada → Limpar cache, e abra o SmartTube de novo.
+- Esperado: os vídeos voltam a tocar sem parar em 0:59.

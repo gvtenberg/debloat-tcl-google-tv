@@ -10,6 +10,7 @@
   - Volume changes by 2: do tests T01 and T02 (`TESTES-PENDENTES.md`).
   - Wi-Fi: fixed IP for the TV in the router (DHCP reservation); point the Home Assistant ADB integration to the TV's current IP.
   - Next time the TV loses internet: do not turn it off; call Claude to check it live (T03).
+  - SmartTube beta 32.74/32.75 (11-14/11/2026) has public reports of videos freezing at 0:59 or buffering forever; do T04 to tell this apart from a real internet loss.
 - **Planned:** none.
 - **Not planned:** TCL CHANNEL app (full of ads; rejected 01/11/2026); turning "Iniciar rápido" on (traffic in standby).
 
